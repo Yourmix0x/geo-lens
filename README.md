@@ -1,36 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# geo-lens
+
+A client-side GeoJSON inspector, spatial metrics calculator, SVG vector viewer, and coordinate workbench built with Next.js, TypeScript, and Tailwind CSS.
+
+Everything runs locally in the browser with no external map SDKs, API keys, or network requests.
+
+## Features
+
+- **GeoJSON Editor & Validator**: Live structural and WGS84 bounds validation, JSON syntax line reporting, formatting, and built-in sample datasets (parcel polygon, survey transect, river corridor, and a malformed test case).
+- **Spatial Metrics Engine**: Computes bounding box, centroid, Haversine length/perimeter, and spherical-excess geodesic area with unit toggles (`km / km²`, `m / hectares`, `miles / acres`).
+- **SVG Vector Viewport**: Aspect-corrected equirectangular projection for `Point`, `LineString`, `Polygon` (including inner rings), `Multi*`, and `GeometryCollection` with zoom, drag-to-pan, graticule grid, and live `Lon / Lat` crosshair readout.
+- **Coordinate & WKT Converter**: Bi-directional `Decimal Degrees` ↔ `DMS` ↔ `UTM (WGS84)` conversion and `WKT` (`POINT`, `LINESTRING`, `POLYGON`) ↔ `GeoJSON` parsing/serialization.
+- **Local Workspaces & Exports**: Save/reload named snapshots in `localStorage` and export formatted `.geojson`, minified `.geojson`, or flattened vertex `.csv` files.
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+bun run lint
+bun run build
+```
 
-## Learn More
+## Project Structure
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+src/
+├── app/
+│   ├── globals.css
+│   ├── layout.tsx
+│   └── page.tsx
+├── components/
+│   ├── geo/
+│   │   ├── coord-converter.tsx
+│   │   ├── geojson-editor.tsx
+│   │   ├── spatial-metrics.tsx
+│   │   └── vector-viewport.tsx
+│   └── ui/
+├── lib/
+│   ├── geo-math.ts
+│   ├── geo-parsers.ts
+│   ├── geo-validation.ts
+│   ├── sample-datasets.ts
+│   └── utils.ts
+└── types/
+    └── geo.ts
+```
